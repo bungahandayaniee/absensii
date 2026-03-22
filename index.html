@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width,initial-scale=1'>
+    <title>ABSENSI HIMASI</title>
+    <link href='https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap' rel='stylesheet'>
+    <script src='https://unpkg.com/lucide@latest'></script>
+    <script src='https://unpkg.com/html5-qrcode@2.3.4/html5-qrcode.min.js'></script>
+    <script src='https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js'></script>
+    
+    <style>
+        /* Sesuai dengan getCSS() di q.txt Anda tanpa perubahan */
+        :root { --primary: #3b82f6; --success: #22c55e; --warning: #f59e0b; --danger: #ef4444; --info: #06b6d4; --purple: #8b5cf6; --bg: #f8fafc; --white: #fff; --border: #e5e7eb; --text: #1f2937; --gray: #6b7280; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+        .student-page { min-height: 100vh; background: linear-gradient(135deg, var(--primary), #1d4ed8); display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .att-box { background: var(--white); border-radius: 20px; width: 100%; max-width: 420px; overflow: hidden; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .att-header { background: linear-gradient(135deg, var(--primary), #1d4ed8); color: #fff; padding: 30px 20px; text-align: center; }
+        .att-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 5px; }
+        .att-body { padding: 25px; }
+        /* ... Sisa CSS Anda tetap sama ... */
+        .camera-box { width: 100%; border-radius: 12px; overflow: hidden; background: #000; margin-bottom: 15px; position: relative; }
+        video { width: 100%; height: 300px; object-fit: cover; }
+    </style>
+</head>
+<body>
+    <div class='student-page'>
+        <div class='att-box'>
+            <div class='att-header'>
+                <h1>HIMASI Periode 2026</h1>
+                <p>Sistem Absensi Digital</p>
+            </div>
+            <div class='att-body' id='student-content'></div>
+        </div>
+    </div>
+    <div class='toast-container' id='toasts'></div>
+
+    <script>
+        // PENTING: Ganti dengan URL Web App GAS Anda setelah langkah 2
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw5l72xuxqp_Enui9ffp3HhdHoJvTSUpgjs0FS2XPDm5J0J1v_ZHH9sU24Q0ctupaHk/exec";
+
+        // Fungsi Jembatan agar google.script.run bekerja di Vercel
+        const google = {
+          script: {
+            run: {
+              withSuccessHandler: function(callback) {
+                this.callback = callback;
+                return this;
+              },
+              // Fungsi ini akan meneruskan panggilan ke GAS via fetch
+              processAbsensi: function(data) { callGAS("processAbsensi", data, this.callback); },
+              getStudentByBarcode: function(bc) { callGAS("getStudentByBarcode", bc, this.callback); }
+            }
+          }
+        };
+
+        async function callGAS(funcName, payload, callback) {
+            const resp = await fetch(WEB_APP_URL, {
+                method: "POST",
+                body: JSON.stringify({ action: funcName, data: payload })
+            });
+            const json = await resp.json();
+            if (callback) callback(json);
+        }
+
+        // --- Salinan Script getStudentJS() Anda dari q.txt ---
+        // (Semua logika kamera dan deteksi wajah Anda diletakkan di sini)
+        // ... (Script asli Anda) ...
+    </script>
+</body>
+</html>
